@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meghan ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Georgia, serif;
+background:linear-gradient(#ff9aa2,#ff2f6d);
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+.container{
+position:relative;
+top:50%;
+transform:translateY(-50%);
+padding:15px;
+}
+
+h1{
+font-size:2.8em;
+text-shadow:0 0 15px pink;
+}
+
+#slideshow{
+width:220px;
+height:220px;
+border-radius:50%;
+object-fit:cover;
+border:5px solid white;
+box-shadow:0 0 25px hotpink;
+margin:15px auto;
+}
+
+.question{
+font-size:2em;
+margin-top:15px;
+animation:glow 2s infinite;
+}
+
+button{
+padding:14px 28px;
+font-size:1.1em;
+border:none;
+border-radius:30px;
+margin:12px;
+cursor:pointer;
+}
+
+#yes{background:#fff;color:#ff2f6d;}
+#no{background:#ff2f6d;color:white;position:absolute;}
+
+#message{
+display:none;
+font-size:2em;
+margin-top:25px;
+}
+
+@keyframes glow{
+0%{text-shadow:0 0 10px white;}
+50%{text-shadow:0 0 30px pink;}
+100%{text-shadow:0 0 10px white;}
+}
+
+/* floating hearts */
+.heart{
+position:absolute;
+font-size:22px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);opacity:1;}
+to{transform:translateY(-10vh);opacity:0;}
+}
+
+/* retro layered sparkles hearts */
+.spark-heart{
+position:absolute;
+font-size:25px;
+animation:spark 2s ease-out forwards;
+text-shadow:0 0 15px hotpink,0 0 25px pink;
+}
+
+@keyframes spark{
+0%{transform:scale(0);opacity:1;}
+100%{transform:translateY(-160px) scale(1.8);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="song">
+<source src="lovergirl.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+<h1>Meghan ❤️</h1>
+
+<img id="slideshow" src="photo1.jpg">
+
+<div class="question">I have something special to ask you...
+Will you be my Valentine? 💖</div>
+
+<button id="yes" onclick="accept()">YES 💘</button>
+<button id="no" onmouseover="moveNo()">NO 🙈</button>
+
+<div id="message">✨ You just made me forget all my pickup lines😂💕</div>
+</div>
+
+<script>
+// floating hearts background
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(Math.random()*20+15)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},350);
+
+// slideshow
+let pics=["photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg"];
+let i=0;
+setInterval(()=>{
+i=(i+1)%pics.length;
+document.getElementById("slideshow").src=pics[i];
+},2300);
+
+// NO button runs away
+function moveNo(){
+let n=document.getElementById("no");
+n.style.left=Math.random()*80+"vw";
+n.style.top=Math.random()*80+"vh";
+}
+
+// YES clicked
+function accept(){
+document.getElementById("message").style.display="block";
+playSong();
+heartSparkles();
+}
+
+// play first 10 seconds
+function playSong(){
+let audio=document.getElementById("song");
+audio.play();
+setTimeout(()=>audio.pause(),10000);
+}
+
+// layered retro heart sparkles burst
+function heartSparkles(){
+for(let i=0;i<80;i++){
+let s=document.createElement("div");
+s.className="spark-heart";
+s.innerHTML="💖";
+s.style.left=Math.random()*100+"vw";
+s.style.top="85vh";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),2000);
+}
+}
+</script>
+
+</body>
+</html>
